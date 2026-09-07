@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/*.sqlite3
+uploads/
+exports/
+node_modules/
+.pytest_cache/

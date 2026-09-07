@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<section class="filter-bar" aria-label="数据筛选">
+  <div class="filter-field">
+    <label for="major">专业</label>
+    <select id="major"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="education">学历</label>
+    <select id="education"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="province">省份</label>
+    <select id="province"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="graduationYear">毕业年份</label>
+    <select id="graduationYear"><option value="">全部</option></select>
+  </div>
+  <div class="filter-actions">
+    <button id="refreshButton" class="primary">刷新</button>
+    <button id="resetButton">重置</button>
+  </div>
+</section>
+
+<section class="kpi-grid" aria-label="数据总览">
+  <article class="kpi-card"><span>毕业生总数</span><strong id="totalCount">--</strong><small>有效记录</small></article>
+  <article class="kpi-card accent"><span>就业率</span><strong id="employmentRate">--</strong><small>已就业占比</small></article>
+  <article class="kpi-card"><span>平均月薪</span><strong id="averageSalary">--</strong><small>已就业样本</small></article>
+  <article class="kpi-card"><span>岗位对口率</span><strong id="relatedRate">--</strong><small>专业相关岗位</small></article>
+  <article class="kpi-card"><span>覆盖省份</span><strong id="provinceCount">--</strong><small>就业去向</small></article>
+  <article class="kpi-card"><span>覆盖专业</span><strong id="majorCount">--</strong><small>数据维度</small></article>
+</section>
+
+<section class="chart-grid">
+  <article class="chart-panel span-6">
+    <header><h2>各专业就业率</h2><span>柱状图</span></header>
+    <div id="employmentRateChart" class="chart"></div>
+  </article>
+  <article class="chart-panel span-6">
+    <header><h2>各专业薪资分布</h2><span>均值 / 极值</span></header>
+    <div id="salaryDistributionChart" class="chart"></div>
+  </article>
+  <article class="chart-panel span-5">
+    <header><h2>就业地区分布</h2><span>地图热力</span></header>
+    <div id="regionDistributionChart" class="chart"></div>
+  </article>
+  <article class="chart-panel span-3">
+    <header><h2>企业类型占比</h2><span>饼图</span></header>
+    <div id="companyTypeChart" class="chart"></div>
+  </article>
+  <article class="chart-panel span-4">
+    <header><h2>岗位对口率趋势</h2><span>2021-2025</span></header>
+    <div id="relevanceTrendChart" class="chart"></div>
+  </article>
+  <article class="chart-panel span-4">
+    <header><h2>男女就业差异</h2><span>对比图</span></header>
+    <div id="genderComparisonChart" class="chart"></div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20260906"></script>
+{% endblock %}

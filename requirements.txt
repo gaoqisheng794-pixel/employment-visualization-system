@@ -1,0 +1,6 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+pandas==2.2.2
+SQLAlchemy==2.0.30
+openpyxl==3.1.2
+pytest==8.2.2

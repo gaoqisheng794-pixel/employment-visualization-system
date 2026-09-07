@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block body_class %}records-page{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <h2>数据管理与分析查询</h2>
+    <p>导入清洗 · 条件筛选 · 明细浏览 · 结果导出</p>
+  </div>
+  <div class="heading-actions">
+    <button id="addRecordButton" class="secondary">新增记录</button>
+    <a class="secondary" href="/api/export?format=csv" id="exportCsv">导出 CSV</a>
+    <a class="secondary" href="/api/export?format=xlsx" id="exportExcel">导出 Excel</a>
+  </div>
+</section>
+
+<section class="filter-bar" aria-label="数据查询">
+  <div class="filter-field">
+    <label for="keyword">关键词</label>
+    <input id="keyword" type="search" placeholder="姓名 / 专业 / 岗位" value="{{ filters.keyword or '' }}">
+  </div>
+  <div class="filter-field">
+    <label for="major">专业</label>
+    <select id="major"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="education">学历</label>
+    <select id="education"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="province">省份</label>
+    <select id="province"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="gender">性别</label>
+    <select id="gender"><option value="">全部</option></select>
+  </div>
+  <div class="filter-field">
+    <label for="graduationYear">毕业年份</label>
+    <select id="graduationYear"><option value="">全部</option></select>
+  </div>
+  <div class="filter-actions">
+    <button id="searchButton" class="primary">查询</button>
+    <button id="resetButton">重置</button>
+  </div>
+</section>
+
+<section class="workspace-grid">
+  <article class="panel import-panel">
+    <header><h3>数据导入</h3></header>
+    <form id="importForm">
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" required>
+      <button class="primary" type="submit">导入并清洗</button>
+    </form>
+    <div id="importResult" class="import-result" aria-live="polite"></div>
+  </article>
+
+  <article class="panel table-panel">
+    <header>
+      <h3>就业明细</h3>
+      <span id="recordSummary">--</span>
+    </header>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>学号</th><th>姓名</th><th>性别</th><th>专业</th><th>学历</th>
+            <th>年份</th><th>就业状态</th><th>月薪</th><th>省份</th><th>企业类型</th>
+            <th>岗位</th><th>对口</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="recordTableBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button id="prevPage">上一页</button>
+      <span id="pageInfo">1 / 1</span>
+      <button id="nextPage">下一页</button>
+    </div>
+  </article>
+</section>
+
+<dialog id="recordDialog" class="record-dialog">
+  <form id="recordForm" method="dialog">
+    <header>
+      <h3 id="dialogTitle">新增就业记录</h3>
+      <button type="button" id="closeDialog" class="icon-button" aria-label="关闭">×</button>
+    </header>
+    <div class="form-grid">
+      <label>学号<input id="studentId" name="studentNo" required></label>
+      <label>姓名<input id="studentName" name="name" required></label>
+      <label>性别<select id="dialogGender" name="gender"><option value="男">男</option><option value="女">女</option></select></label>
+      <label>专业<input id="dialogMajor" name="major" required></label>
+      <label>学历<select id="dialogDegree" name="education"><option>专科</option><option selected>本科</option><option>硕士</option><option>博士</option></select></label>
+      <label>毕业年份<input id="dialogGraduationYear" name="graduationYear" type="number" min="2015" max="2030" value="2025" required></label>
+      <label>就业状态<select id="dialogEmploymentStatus" name="employmentStatus"><option>已就业</option><option>待就业</option></select></label>
+      <label>月薪<input id="dialogSalary" name="salary" type="number" min="0" max="50000" value="0" required></label>
+      <label>就业省份<input id="dialogProvince" name="province" required></label>
+      <label>就业城市<input id="dialogCity" name="city" required></label>
+      <label>企业类型<input id="dialogCompanyType" name="companyType" required></label>
+      <label>岗位名称<input id="dialogJobTitle" name="jobTitle" required></label>
+      <label>岗位对口<select id="dialogIsRelated" name="isRelated"><option>是</option><option>否</option></select></label>
+      <label>对口率<input id="dialogRelevanceRate" name="relevanceRate" type="number" min="0" max="100" value="0" required></label>
+      <label class="full">数据来源<input id="dialogDataSource" name="dataSource" value="界面录入"></label>
+    </div>
+    <p id="dialogError" class="dialog-error"></p>
+    <footer>
+      <button type="button" id="cancelDialog">取消</button>
+      <button type="submit" id="saveRecord" class="primary">保存</button>
+    </footer>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/records.js') }}?v=20260906"></script>
+{% endblock %}
