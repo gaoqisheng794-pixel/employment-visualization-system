@@ -7,42 +7,46 @@
   <meta name="description" content="小叶的项目作品：高校就业数据可视化分析系统。在线体验模拟数据筛选，观看带普通话解说和字幕的操作视频。">
   <title>小叶 · 项目作品</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="小叶，返回顶部"><span class="brand-mark">叶</span><span>小叶<span class="brand-sub">/ 作品集</span></span></a>
-    <nav aria-label="主导航"><a href="#project">项目</a><a href="#demo">在线体验</a><a href="#features">功能展示</a><a class="nav-github" href="https://github.com/gaoqisheng794-pixel/employment-visualization-system" target="_blank" rel="noopener noreferrer">公开仓库</a></nav>
+    <nav aria-label="主导航"><a href="#project">样本概览</a><a href="#demo">在线体验</a><a href="#features">功能展示</a><a class="nav-github" href="https://github.com/gaoqisheng794-pixel/employment-visualization-system" target="_blank" rel="noopener noreferrer">公开仓库</a></nav>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> 项目作品 / 2026</div>
-        <h1>让就业数据<br><em>看得见，</em><br>也看得懂。</h1>
-        <p class="hero-lede">一个面向高校就业管理场景的可视化分析系统。从数据导入、质量检查，到趋势分析和报表输出，把复杂台账整理成可行动的信息。</p>
-        <div class="hero-actions"><a class="button button-primary" href="#demo">体验模拟数据</a><a class="button button-ghost" href="#features">观看完整演示</a></div>
-        <p class="hero-note">本页仅展示项目的公开演示版。所有统计来自合成样本。</p>
+      <div class="hero-inner section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">小叶的项目作品 <span>/</span> 2026</div>
+          <h1>高校就业数据<br><em>可视化分析系统</em></h1>
+          <p class="hero-lede">从毕业去向到就业地域，按届别和专业比较七届毕业生的就业情况，找出需要重点跟进的专业。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">在线体验 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#features">查看功能演示</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="assets/overview.png" width="1500" height="970" fetchpriority="high" alt="就业概览界面，展示历年趋势、毕业去向分布、就业地图和专业排名">
+          <figcaption><span>就业概览 · 模拟数据</span><span>Python / Flask / SQLite / ECharts</span></figcaption>
+        </figure>
       </div>
-      <div class="hero-visual">
-        <div class="visual-topline"><span class="mini-dot"></span> CAREER ANALYTICS <span>01 / PROJECT</span></div>
-        <div class="visual-frame"><video src="assets/overview.mp4" aria-label="就业概览实机操作视频：筛选 2026 届，查看就业率" autoplay muted loop playsinline controls preload="auto"></video></div>
-        <div class="visual-caption"><span>PROJECT PREVIEW</span><span>Python · Flask · SQLite · ECharts</span></div>
-      </div>
-      <div class="hero-index" aria-hidden="true">XY / 01</div>
     </section>
 
-    <section class="intro section-wrap" id="project">
-      <div class="section-kicker">项目概览 <span>01</span></div>
-      <div class="intro-content"><h2>从一张台账，<br>走到一套分析流程。</h2><div><p>项目围绕高校就业数据的日常处理设计：导入记录后检查异常，再按届别、专业和地区查看就业情况；需要汇报时，可生成统计报表。</p><p>完整系统在本地运行，使用 Flask 和 SQLite。这里抽取了最适合公开试用的筛选与统计体验，进阶操作通过实机视频展示。</p></div></div>
-      <div class="facts"><div><strong>12,000</strong><span>条合成演示记录</span></div><div><strong>2020—2026</strong><span>覆盖七届毕业生</span></div><div><strong>12</strong><span>个演示专业</span></div><div><strong>0</strong><span>真实学生资料上传</span></div></div>
+    <section class="intro section-wrap" id="project" aria-label="样本概览">
+      <div class="facts">
+        <div><strong>12,000</strong><span>条模拟记录</span></div>
+        <div><strong>2020—2026</strong><span>毕业届别</span></div>
+        <div><strong>12</strong><span>个专业</span></div>
+        <div><strong>34</strong><span>个省级地区</span></div>
+      </div>
     </section>
 
     <section class="demo-section" id="demo">
-      <div class="section-wrap"><div class="section-kicker light">在线体验 <span>02</span></div><div class="demo-heading"><div><h2>亲手筛选，<br>看看数据如何变化。</h2><p>选择届别、专业或地区。下方指标和图表会根据同一组模拟样本即时更新。</p></div><div class="demo-badge"><span class="badge-live"></span> 公开演示 · 只读</div></div>
+      <div class="section-wrap"><div class="section-kicker light">在线体验 <span>01</span></div><div class="demo-heading"><div><h2>亲手筛选，<br>看看数据如何变化。</h2><p>选择届别、专业或地区。下方指标和图表会根据同一组模拟样本即时更新。</p></div><div class="demo-badge"><span class="badge-live"></span> 公开演示 · 只读</div></div>
         <div class="demo-app" aria-label="模拟数据交互演示">
           <div class="demo-toolbar"><div class="toolbar-title"><span class="toolbar-icon">▦</span><div><strong>就业数据概览</strong><small>合成样本分析</small></div></div><div class="toolbar-controls"><label>毕业届别<select id="year-filter"><option value="">全部届别</option></select></label><label>专业<select id="major-filter"><option value="">全部专业</option></select></label><label>就业省份<select id="province-filter"><option value="">全部地区</option></select></label><button id="reset-filters" type="button">重置</button></div></div>
           <div id="demo-error" class="demo-error" hidden>演示数据加载失败，请刷新页面后重试。</div>
@@ -53,14 +57,14 @@
       </div>
     </section>
 
-    <section class="workflow section-wrap"><div class="section-kicker">设计思路 <span>03</span></div><div class="workflow-grid"><div><h2>把数据处理，<br>串成清晰的路径。</h2><p>完整系统的操作从原始表格开始，经过检查、分析，再进入展示和输出。在线体验聚焦其中最直观的分析环节。</p></div><ol><li><span>01</span><div><strong>导入与校验</strong><p>识别字段、预检异常，并在写入前核对结果。</p></div></li><li><span>02</span><div><strong>筛选与分析</strong><p>从届别、专业和地区切入，查看趋势与分布。</p></div></li><li><span>03</span><div><strong>报告与跟进</strong><p>生成图文报告，辅助查看预警与后续跟进。</p></div></li></ol></div></section>
+    <section class="workflow section-wrap"><div class="section-kicker">设计思路 <span>02</span></div><div class="workflow-grid"><div><h2>把数据处理，<br>串成清晰的路径。</h2><p>完整系统的操作从原始表格开始，经过检查、分析，再进入展示和输出。在线体验聚焦其中最直观的分析环节。</p></div><ol><li><span>01</span><div><strong>导入与校验</strong><p>识别字段、预检异常，并在写入前核对结果。</p></div></li><li><span>02</span><div><strong>筛选与分析</strong><p>从届别、专业和地区切入，查看趋势与分布。</p></div></li><li><span>03</span><div><strong>报告与跟进</strong><p>生成图文报告，辅助查看预警与后续跟进。</p></div></li></ol></div></section>
 
     <section class="features" id="features">
       <div class="section-wrap">
-        <div class="section-kicker">功能展示 <span>04</span></div>
+        <div class="section-kicker">功能展示 <span>03</span></div>
         <div class="features-heading"><h2>从就业概览，<br>找到需要跟进的专业。</h2><p>1 分 53 秒 · 普通话解说 · 中文字幕<br>播放完整演示，或选择章节开始观看。</p></div>
         <div class="walkthrough">
-          <video id="film" src="assets/walkthrough.mp4" aria-label="高校就业分析完整操作演示" controls playsinline preload="metadata"></video>
+          <video id="film" src="assets/walkthrough.mp4" aria-label="高校就业分析完整操作演示" controls playsinline preload="none"></video>
           <div class="chapters" role="group" aria-label="视频章节">
             <button data-start="0" aria-current="true"><span>00:00</span>就业概览</button>
             <button data-start="15.333"><span>00:15</span>导入与异常修正</button>

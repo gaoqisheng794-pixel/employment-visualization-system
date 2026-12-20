@@ -91,15 +91,8 @@ fetch('data.json').then((response) => {
   render(data);
 }).catch(() => { $('demo-error').hidden = false; $('result-count').textContent = '演示数据暂不可用'; });
 
-const preview = document.querySelector('.visual-frame video');
 const film = $('film');
 const chapters = [...document.querySelectorAll('.chapters button')];
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  preview.autoplay = false;
-  preview.pause();
-}
-film.addEventListener('play', () => preview.pause());
-preview.addEventListener('play', () => film.pause());
 for (const button of chapters) {
   button.addEventListener('click', () => {
     film.currentTime = Number(button.dataset.start);
