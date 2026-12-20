@@ -1,5 +1,11 @@
 # 基于Python的高校就业数据可视化分析系统
 
+**[在线筛选模拟数据](https://xiao-ye.ccwu.cc/#demo) · [观看操作演示（1 分 53 秒）](https://xiao-ye.ccwu.cc/#features) · [下载完整视频](demo/assets/walkthrough.mp4)**
+
+演示使用 12,000 条合成记录，按届别、专业和就业省份展示汇总结果。视频配有普通话解说和中文字幕，可按章节查看就业概览、导入与异常修正、专业聚类、就业预警、就业帮扶和统计报表。
+
+演示录制自新版系统。下方说明对应本仓库原有的系统源码。要在本地预览[演示网页](demo/)，在仓库根目录运行 `python -m http.server 8765 --bind 127.0.0.1 --directory demo`，然后打开 [本地演示](http://127.0.0.1:8765/)。
+
 ## 项目简介
 
 本项目是一个完整可运行的高校就业数据可视化分析系统，面向毕业设计演示、就业数据分析教学和小型数据治理场景。系统使用 Python + Flask + SQLAlchemy + Pandas + ECharts + HTML + CSS + JavaScript 实现，默认使用 SQLite，避免安装数据库服务；同时预留切换 MySQL 的方式。
