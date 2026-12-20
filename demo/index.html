@@ -7,8 +7,8 @@
   <meta name="description" content="小叶的项目作品：高校就业数据可视化分析系统。在线体验模拟数据筛选，观看带普通话解说和字幕的操作视频。">
   <title>小叶 · 项目作品</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -39,7 +39,7 @@
     <section class="intro section-wrap" id="project" aria-label="样本概览">
       <div class="facts">
         <div><strong>12,000</strong><span>条模拟记录</span></div>
-        <div><strong>2020—2026</strong><span>毕业届别</span></div>
+        <div><strong>2020–2026</strong><span>毕业届别</span></div>
         <div><strong>12</strong><span>个专业</span></div>
         <div><strong>34</strong><span>个省级地区</span></div>
       </div>
@@ -51,7 +51,7 @@
           <div class="demo-toolbar"><div class="toolbar-title"><span class="toolbar-icon">▦</span><div><strong>就业数据概览</strong><small>合成样本分析</small></div></div><div class="toolbar-controls"><label>毕业届别<select id="year-filter"><option value="">全部届别</option></select></label><label>专业<select id="major-filter"><option value="">全部专业</option></select></label><label>就业省份<select id="province-filter"><option value="">全部地区</option></select></label><button id="reset-filters" type="button">重置</button></div></div>
           <div id="demo-error" class="demo-error" hidden>演示数据加载失败，请刷新页面后重试。</div>
           <div class="metric-grid" aria-live="polite"><div class="metric"><span>毕业生总数</span><strong id="metric-total">—</strong><small>当前筛选范围</small></div><div class="metric"><span>就业率</span><strong id="metric-employed">—</strong><small>已就业 + 灵活就业</small></div><div class="metric"><span>去向落实率</span><strong id="metric-placed">—</strong><small>就业 + 灵活就业 + 升学</small></div><div class="metric"><span>平均月薪</span><strong id="metric-salary">—</strong><small>已就业与灵活就业</small></div></div>
-          <div class="chart-grid"><div class="chart-card trend-card"><div class="chart-head"><div><h3>历届就业趋势</h3><p>随专业、地区筛选；选中届别会高亮</p></div><span>2020—2026</span></div><div id="trend-chart" class="trend-chart" role="img" aria-label="历届就业率柱状图"></div></div><div class="chart-card status-card"><div class="chart-head"><div><h3>毕业去向分布</h3><p>当前筛选范围</p></div></div><div class="status-layout"><div id="status-ring" class="status-ring"><div><strong id="ring-total">—</strong><span>名毕业生</span></div></div><div id="status-legend" class="status-legend"></div></div></div></div>
+          <div class="chart-grid"><div class="chart-card trend-card"><div class="chart-head"><div><h3>历届就业趋势</h3><p>随专业、地区筛选；选中届别会高亮</p></div><span>2020–2026</span></div><div id="trend-chart" class="trend-chart" role="img" aria-label="历届就业率柱状图"></div></div><div class="chart-card status-card"><div class="chart-head"><div><h3>毕业去向分布</h3><p>当前筛选范围</p></div></div><div class="status-layout"><div id="status-ring" class="status-ring"><div><strong id="ring-total">—</strong><span>名毕业生</span></div></div><div id="status-legend" class="status-legend"></div></div></div></div>
           <div class="demo-bottom"><div><span class="badge-live"></span><span id="result-count">正在读取模拟数据…</span></div><span>仅保留匿名汇总，不提供个人记录</span></div>
         </div>
       </div>
@@ -64,7 +64,10 @@
         <div class="section-kicker">功能展示 <span>03</span></div>
         <div class="features-heading"><h2>从就业概览，<br>找到需要跟进的专业。</h2><p>1 分 53 秒 · 普通话解说 · 中文字幕<br>播放完整演示，或选择章节开始观看。</p></div>
         <div class="walkthrough">
-          <video id="film" src="assets/walkthrough.mp4" aria-label="高校就业分析完整操作演示" controls playsinline preload="none"></video>
+          <div class="player">
+            <video id="film" poster="assets/walkthrough-cover.webp" src="assets/walkthrough.mp4" aria-label="高校就业分析完整操作演示" controls playsinline preload="none"></video>
+            <button id="play-film" type="button" aria-label="播放完整操作演示" hidden>播放演示</button>
+          </div>
           <div class="chapters" role="group" aria-label="视频章节">
             <button data-start="0" aria-current="true"><span>00:00</span>就业概览</button>
             <button data-start="15.333"><span>00:15</span>导入与异常修正</button>

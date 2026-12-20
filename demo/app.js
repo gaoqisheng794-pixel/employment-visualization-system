@@ -92,6 +92,16 @@ fetch('data.json').then((response) => {
 }).catch(() => { $('demo-error').hidden = false; $('result-count').textContent = '演示数据暂不可用'; });
 
 const film = $('film');
+const playFilm = $('play-film');
+film.controls = false;
+playFilm.hidden = false;
+playFilm.addEventListener('click', () => film.play());
+film.addEventListener('click', () => { if (!film.controls) film.play(); });
+film.addEventListener('play', () => {
+  film.controls = true;
+  playFilm.hidden = true;
+}, { once: true });
+
 const chapters = [...document.querySelectorAll('.chapters button')];
 for (const button of chapters) {
   button.addEventListener('click', () => {
